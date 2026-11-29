@@ -46,6 +46,9 @@
       .chip { flex-shrink: 0; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--borde); background: #fff; font-size: 0.78rem; font-weight: 600; color: #334155; }
       .chip[aria-current="true"] { background: var(--pizarra); border-color: var(--pizarra); color: #fff; }
       .chips:empty { display: none; }
+      /* Degradado en el borde derecho: avisa que hay más secciones al deslizar (se oculta al llegar al final) */
+      .chips::after { content: ""; position: sticky; right: 0; flex: 0 0 40px; width: 40px; margin: -10px 0 -10px -40px; align-self: stretch; pointer-events: none; background: linear-gradient(to right, rgba(248, 250, 252, 0), var(--fondo) 85%); opacity: 0; transition: opacity 0.2s; }
+      .chips.mas::after { opacity: 1; }
 
       main { flex: 1; padding: 20px var(--lado) 24px; display: flex; flex-direction: column; gap: 16px; }
       .sec { scroll-margin-top: calc(var(--barra) + var(--safe-t) + 64px); background: #fff; border: 1px solid var(--borde); border-radius: 16px; overflow: hidden; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); }
@@ -270,6 +273,7 @@
         elegido = null;
         ultimaFila = null;
         actualizarActivo();
+        actualizarBorde();
       }
 
       // Marca en la barra de chips la sección que se está leyendo
@@ -300,6 +304,15 @@
         ultimaFila = clave;
         marcarChips([fila.includes(elegido) ? elegido : fila[0]]);
       }
+
+      // Muestra el degradado solo si todavía quedan chips ocultos a la derecha
+      function actualizarBorde() {
+        const barra = $("#chips");
+        barra.classList.toggle("mas", barra.scrollLeft + barra.clientWidth < barra.scrollWidth - 4);
+      }
+      $("#chips").addEventListener("scroll", actualizarBorde, { passive: true });
+      window.addEventListener("resize", actualizarBorde);
+      window.addEventListener("load", actualizarBorde);
 
       let pendiente = false;
       function alHacerScroll() {
