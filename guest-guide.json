@@ -31,8 +31,8 @@
           },
           "valor": {
             "es": "Aliris_WiFi",
-            "en": "VillaAliris_Guest",
-            "pt": "VillaAliris_Guest"
+            "en": "Aliris_WiFi",
+            "pt": "Aliris_WiFi"
           },
           "copiable": false
         },
@@ -44,8 +44,8 @@
           },
           "valor": {
             "es": "Aliris2026!",
-            "en": "Aliris2026CR",
-            "pt": "Aliris2026CR"
+            "en": "Aliris2026",
+            "pt": "Aliris2026"
           },
           "copiable": true
         }
@@ -243,19 +243,71 @@
             "en": "",
             "pt": ""
           }
-        },
+        }
+      ]
+    },
+    {
+      "id": "sec-mx199xtq",
+      "icono": "telefono",
+      "visible": true,
+      "tipo": "campos",
+      "titulo": {
+        "es": "Teléfonos Importantes",
+        "en": "",
+        "pt": ""
+      },
+      "items": [
         {
-          "icono": "telefono",
-          "texto": {
-            "es": "Teléfonos Importantes",
+          "etiqueta": {
+            "es": "Bomberos",
             "en": "",
             "pt": ""
           },
-          "detalle": {
-            "es": "veterinaria Liberia",
+          "valor": {
+            "es": "118",
             "en": "",
             "pt": ""
-          }
+          },
+          "copiable": false
+        },
+        {
+          "etiqueta": {
+            "es": "Cruz Roja / Ambulancia",
+            "en": "",
+            "pt": ""
+          },
+          "valor": {
+            "es": "128",
+            "en": "",
+            "pt": ""
+          },
+          "copiable": false
+        },
+        {
+          "etiqueta": {
+            "es": "Fuerza Pública - Liberia",
+            "en": "",
+            "pt": ""
+          },
+          "valor": {
+            "es": "2666-0213",
+            "en": "",
+            "pt": ""
+          },
+          "copiable": false
+        },
+        {
+          "etiqueta": {
+            "es": "Hospital CIMA - Liberia",
+            "en": "",
+            "pt": ""
+          },
+          "valor": {
+            "es": "2690-8500",
+            "en": "",
+            "pt": ""
+          },
+          "copiable": false
         }
       ]
     }
@@ -286,5 +338,5 @@
       "pt": "Copiado"
     }
   },
-  "actualizado": "2026-11-29T02:03:13.428Z"
+  "actualizado": "2026-11-29T03:07:45.068Z"
 }
