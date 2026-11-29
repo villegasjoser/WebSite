@@ -30,7 +30,7 @@
             "pt": "Rede Wi-Fi"
           },
           "valor": {
-            "es": "VillaAliris_Guest",
+            "es": "Aliris_WiFi",
             "en": "VillaAliris_Guest",
             "pt": "VillaAliris_Guest"
           },
@@ -43,7 +43,7 @@
             "pt": "Senha"
           },
           "valor": {
-            "es": "Aliris2026CR",
+            "es": "Aliris2026!",
             "en": "Aliris2026CR",
             "pt": "Aliris2026CR"
           },
@@ -243,6 +243,19 @@
             "en": "",
             "pt": ""
           }
+        },
+        {
+          "icono": "telefono",
+          "texto": {
+            "es": "Teléfonos Importantes",
+            "en": "",
+            "pt": ""
+          },
+          "detalle": {
+            "es": "veterinaria Liberia",
+            "en": "",
+            "pt": ""
+          }
         }
       ]
     }
@@ -273,5 +286,5 @@
       "pt": "Copiado"
     }
   },
-  "actualizado": "2026-11-14T04:03:38.089Z"
+  "actualizado": "2026-11-29T02:03:13.428Z"
 }
