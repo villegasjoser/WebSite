@@ -115,29 +115,94 @@
       },
       "items": [
         {
-          "icono": "reloj",
+          "icono": "nofumar",
           "texto": {
-            "es": "Horas de silencio",
-            "en": "Quiet hours",
-            "pt": "Horário de silêncio"
+            "es": "No fumar ni vapear",
+            "en": "No smoking or vaping",
+            "pt": "Proibido fumar e vaporizar"
           },
           "detalle": {
-            "es": "De 10:00 p. m. a 7:00 a. m., te pedimos evitar música alta y ruidos fuertes.",
-            "en": "From 10:00 PM to 7:00 AM, please avoid loud music and noise.",
-            "pt": "Das 22h00 às 7h00, pedimos que evite música alta e ruídos fortes."
+            "es": "No se permite fumar ni consumir productos de tabaco o vapeo dentro de la casa. Puede hacerlo en la terraza o zonas exteriores, usando ceniceros.",
+            "en": "Smoking and the use of tobacco or vaping products are not allowed inside the house. You may do so on the terrace or in outdoor areas, using the ashtrays provided.",
+            "pt": "Não é permitido fumar nem consumir produtos de tabaco ou vaporizadores dentro da casa. Você pode fazê-lo no terraço ou nas áreas externas, usando os cinzeiros."
           }
         },
         {
-          "icono": "nofumar",
+          "icono": "casa",
           "texto": {
-            "es": "No fumar",
-            "en": "No smoking",
-            "pt": "Proibido fumar"
+            "es": "Fiestas y reuniones",
+            "en": "Parties and gatherings",
+            "pt": "Festas e reuniões"
           },
           "detalle": {
-            "es": "Solo en áreas exteriores. Por favor no dejes colillas.",
-            "en": "Outdoor areas only. Please do not leave cigarette butts behind.",
-            "pt": "Somente em áreas externas. Por favor, não deixe bitucas."
+            "es": "No se permiten fiestas ni reuniones con personas no registradas como huéspedes, sin acuerdo previo con el anfitrión.",
+            "en": "Parties and gatherings with people who are not registered as guests are not allowed without prior agreement with the host.",
+            "pt": "Não são permitidas festas nem reuniões com pessoas não registradas como hóspedes, sem acordo prévio com o anfitrião."
+          }
+        },
+        {
+          "icono": "telefono",
+          "texto": {
+            "es": "Visitas externas",
+            "en": "Outside visitors",
+            "pt": "Visitantes externos"
+          },
+          "detalle": {
+            "es": "No invitar personas externas al recinto sin avisar al anfitrión.",
+            "en": "Do not invite outside visitors onto the property without letting the host know.",
+            "pt": "Não convide pessoas externas para o recinto sem avisar o anfitrião."
+          }
+        },
+        {
+          "icono": "info",
+          "texto": {
+            "es": "Sustancias ilegales y armas",
+            "en": "Illegal substances and weapons",
+            "pt": "Substâncias ilegais e armas"
+          },
+          "detalle": {
+            "es": "No introducir sustancias ilegales ni armas.",
+            "en": "Do not bring illegal substances or weapons onto the property.",
+            "pt": "Não introduza substâncias ilegais nem armas."
+          }
+        },
+        {
+          "icono": "reloj",
+          "texto": {
+            "es": "Respeto a los vecinos",
+            "en": "Respect for the neighbors",
+            "pt": "Respeito aos vizinhos"
+          },
+          "detalle": {
+            "es": "Por respeto a los vecinos, evite ruidos fuertes, música alta o gritos, especialmente después de las 10:00 p. m.",
+            "en": "Out of respect for the neighbors, please avoid loud noise, loud music or shouting, especially after 10:00 PM.",
+            "pt": "Por respeito aos vizinhos, evite ruídos fortes, música alta ou gritos, especialmente depois das 22h00."
+          }
+        },
+        {
+          "icono": "llave",
+          "texto": {
+            "es": "Cerrar con llave",
+            "en": "Lock up",
+            "pt": "Trancar com chave"
+          },
+          "detalle": {
+            "es": "Cerrar con llave puertas y ventanas cada vez que salga de la villa.",
+            "en": "Lock all doors and windows every time you leave the villa.",
+            "pt": "Tranque com chave portas e janelas sempre que sair da villa."
+          }
+        },
+        {
+          "icono": "info",
+          "texto": {
+            "es": "Cámaras de seguridad",
+            "en": "Security cameras",
+            "pt": "Câmeras de segurança"
+          },
+          "detalle": {
+            "es": "Las cámaras exteriores funcionan las 24 horas por su seguridad. No interfiera con ellas.",
+            "en": "The exterior cameras operate 24 hours a day for your safety. Please do not interfere with them.",
+            "pt": "As câmeras externas funcionam 24 horas por sua segurança. Não interfira nelas."
           }
         },
         {
@@ -429,5 +494,5 @@
       "pt": "Copiado"
     }
   },
-  "actualizado": "2026-11-29T04:12:33.908Z"
+  "actualizado": "2026-11-29T14:23:36.000Z"
 }
