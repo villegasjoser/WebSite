@@ -310,6 +310,58 @@
           "copiable": false
         }
       ]
+    },
+    {
+      "id": "sec-mx19uibl",
+      "icono": "veterinaria",
+      "visible": true,
+      "tipo": "campos",
+      "titulo": {
+        "es": "Veterinarias",
+        "en": "",
+        "pt": ""
+      },
+      "items": [
+        {
+          "etiqueta": {
+            "es": "Veterinaria Animal Care",
+            "en": "",
+            "pt": ""
+          },
+          "valor": {
+            "es": "2666-4444",
+            "en": "",
+            "pt": ""
+          },
+          "copiable": false
+        },
+        {
+          "etiqueta": {
+            "es": "Guanavet Veterinary Clinic",
+            "en": "",
+            "pt": ""
+          },
+          "valor": {
+            "es": "2666-9444",
+            "en": "",
+            "pt": ""
+          },
+          "copiable": false
+        },
+        {
+          "etiqueta": {
+            "es": "Agroveterinaria Dr. Cubillo",
+            "en": "",
+            "pt": ""
+          },
+          "valor": {
+            "es": "2666-0005",
+            "en": "",
+            "pt": ""
+          },
+          "copiable": false
+        }
+      ]
     }
   ],
   "contacto": {
@@ -338,5 +390,5 @@
       "pt": "Copiado"
     }
   },
-  "actualizado": "2026-11-29T03:07:45.068Z"
+  "actualizado": "2026-11-29T03:22:30.256Z"
 }
