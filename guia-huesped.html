@@ -83,11 +83,12 @@
       details[open] .chev { transform: rotate(180deg); }
       .cuenta { font-style: normal; font-size: 0.7rem; font-weight: 700; color: var(--esm-osc); background: var(--esm-claro); border-radius: 999px; padding: 2px 8px; }
       .lugares { list-style: none; margin: 10px 0 2px 36px; display: flex; flex-direction: column; }
-      .lugares li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #f1f5f9; }
+      .lugares li { padding: 12px 0; border-top: 1px solid #f1f5f9; }
       .lugares li:first-child { border-top: 0; padding-top: 2px; }
       .lug-n { font-size: 0.92rem; font-weight: 600; color: var(--pizarra); overflow-wrap: anywhere; }
-      .lug-d { font-size: 0.8rem; color: var(--suave); margin-top: 1px; }
-      .lug-a { flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--esmeralda); background: #fff; color: var(--esm-osc); font-size: 0.75rem; font-weight: 700; text-decoration: none; }
+      .lug-d { font-size: 0.8rem; color: var(--suave); margin-top: 2px; }
+      .lug-as { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+      .lug-a { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--esmeralda); background: #fff; color: var(--esm-osc); font-size: 0.75rem; font-weight: 700; text-decoration: none; }
       .lug-a .ic { width: 14px; height: 14px; }
       @keyframes abrir { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
       details[open] > .lugares, details[open] > p { animation: abrir 0.25s ease; }
@@ -148,9 +149,9 @@
       const IDIOMAS = { es: "ES", en: "EN", pt: "PT" };
 
       const UI = {
-        es: { titulo: "Guía del huésped", cargando: "Cargando la guía…", error: "No se pudo cargar la guía.", reintentar: "Reintentar", actualizado: "Actualizado el", vacio: "La guía aún no tiene contenido.", copiar: "Copiar", copiado: "Copiado", llegar: "Cómo llegar", vermas: "Ver más", locale: "es-CR", pieDerechos: "Todos los derechos reservados.", pieLoc: "Guanacaste, Costa Rica" },
-        en: { titulo: "Guest guide", cargando: "Loading the guide…", error: "The guide could not be loaded.", reintentar: "Try again", actualizado: "Updated on", vacio: "The guide has no content yet.", copiar: "Copy", copiado: "Copied", llegar: "Directions", vermas: "More", locale: "en-US", pieDerechos: "All rights reserved.", pieLoc: "Guanacaste, Costa Rica" },
-        pt: { titulo: "Guia do hóspede", cargando: "Carregando o guia…", error: "Não foi possível carregar o guia.", reintentar: "Tentar de novo", actualizado: "Atualizado em", vacio: "O guia ainda não tem conteúdo.", copiar: "Copiar", copiado: "Copiado", llegar: "Como chegar", vermas: "Ver mais", locale: "pt-BR", pieDerechos: "Todos os direitos reservados.", pieLoc: "Guanacaste, Costa Rica" },
+        es: { titulo: "Guía del huésped", cargando: "Cargando la guía…", error: "No se pudo cargar la guía.", reintentar: "Reintentar", actualizado: "Actualizado el", vacio: "La guía aún no tiene contenido.", copiar: "Copiar", copiado: "Copiado", llegar: "Cómo llegar", vermas: "Sitio web", locale: "es-CR", pieDerechos: "Todos los derechos reservados.", pieLoc: "Guanacaste, Costa Rica" },
+        en: { titulo: "Guest guide", cargando: "Loading the guide…", error: "The guide could not be loaded.", reintentar: "Try again", actualizado: "Updated on", vacio: "The guide has no content yet.", copiar: "Copy", copiado: "Copied", llegar: "Directions", vermas: "Website", locale: "en-US", pieDerechos: "All rights reserved.", pieLoc: "Guanacaste, Costa Rica" },
+        pt: { titulo: "Guia do hóspede", cargando: "Carregando o guia…", error: "Não foi possível carregar o guia.", reintentar: "Tentar de novo", actualizado: "Atualizado em", vacio: "O guia ainda não tem conteúdo.", copiar: "Copiar", copiado: "Copiado", llegar: "Como chegar", vermas: "Site", locale: "pt-BR", pieDerechos: "Todos os direitos reservados.", pieLoc: "Guanacaste, Costa Rica" },
       };
 
       // Mismos nombres de ícono que usa la página de edición
@@ -246,7 +247,9 @@
         $("#reintentar").addEventListener("click", cargar);
       }
 
-      // Detalle como lista de lugares: una línea por lugar, con formato opcional "Nombre | descripción | enlace".
+      // Detalle como lista de lugares: una línea por lugar, con formato opcional
+      //   Nombre | texto | texto | ... | enlace | enlace
+      // Cada texto va en su propia línea (descripción, horario, costo…) y cada enlace es un botón.
       // Si el detalle es un solo texto sin "|" (reglas, instrucciones), se muestra como párrafo, igual que antes.
       const esUrl = (x) => /^https?:\/\/\S+$/i.test(x);
       const esMapa = (x) => /(google\.[a-z.]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps|waze\.com|maps\.apple\.com)/i.test(x);
@@ -255,15 +258,18 @@
         if (!(lineas.length > 1 || lineas.some((l) => l.includes("|")))) return null;
         return lineas.map((l) => {
           const partes = l.split("|").map((x) => x.trim()).filter(Boolean);
-          const url = partes.find(esUrl) || "";
-          const resto = partes.filter((x) => x !== url);
-          return { nombre: resto[0] || "", desc: resto.slice(1).join(" · "), url };
-        }).filter((x) => x.nombre || x.url);
+          const urls = partes.filter(esUrl);
+          const textos = partes.filter((x) => !esUrl(x));
+          return { nombre: textos[0] || "", textos: textos.slice(1), urls };
+        }).filter((x) => x.nombre || x.urls.length);
       }
       function lugarHtml(x) {
-        const mapa = esMapa(x.url);
-        const a = x.url ? `<a class="lug-a" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${mapa ? ic("mapa") : ""}${esc(mapa ? u("llegar") : u("vermas"))}</a>` : "";
-        return `<li><div><div class="lug-n">${esc(x.nombre || x.url)}</div>${x.desc ? `<div class="lug-d">${esc(x.desc)}</div>` : ""}</div>${a}</li>`;
+        const botones = x.urls.map((url) => {
+          const mapa = esMapa(url);
+          return `<a class="lug-a" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${mapa ? ic("mapa") : ""}${esc(mapa ? u("llegar") : u("vermas"))}</a>`;
+        }).join("");
+        return `<li><div class="lug-n">${esc(x.nombre || x.urls[0])}</div>${x.textos.map((d) => `<div class="lug-d">${esc(d)}</div>`).join("")}` +
+          (botones ? `<div class="lug-as">${botones}</div>` : "") + `</li>`;
       }
 
       function filaHtml(s, it) {
