@@ -15,14 +15,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Cormorant+Garamond:wght@600;700&family=Dancing+Script:wght@700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
     <style>
-      :root { --pizarra:#0f172a; --texto:#1e293b; --suave:#64748b; --borde:#e2e8f0; --fondo:#f8fafc; --esmeralda:#10b981; --esm-osc:#047857; --esm-claro:#ecfdf5; --marron:#8a6a4d; --marron-osc:#4a3a2c; --wa:#0e7a3d; --barra:60px; --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px); --lado: max(20px, calc((100% - 960px) / 2)); }
+      :root { --pizarra:#0f172a; --texto:#1e293b; --suave:#64748b; --borde:#e2e8f0; --fondo:#f8fafc; --esmeralda:#10b981; --esm-osc:#047857; --esm-claro:#ecfdf5; --marron:#8a6a4d; --marron-osc:#4a3a2c; --wa:#0e7a3d; --barra:60px; --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px); --lado: max(20px, calc((100% - 960px) / 2)); --cols: 2; }
       * { box-sizing: border-box; margin: 0; padding: 0; }
       @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
       body { background: var(--fondo); color: var(--texto); font-family: "Montserrat", system-ui, sans-serif; line-height: 1.5; -webkit-text-size-adjust: 100%; }
       button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
       button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--esmeralda); outline-offset: 2px; }
 
-      /* En teléfono ocupa toda la pantalla; en pantallas grandes el contenido se centra (máx. 960 px) */
+      /* En teléfono ocupa toda la pantalla; en pantallas grandes el contenido se centra (máx. 1120 px; 1280 px con 3 columnas) */
       .app { min-height: 100vh; min-height: 100dvh; background: var(--fondo); display: flex; flex-direction: column; }
 
       .topbar { position: sticky; top: 0; z-index: 30; height: calc(var(--barra) + var(--safe-t)); padding: var(--safe-t) var(--lado) 0; background: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -59,8 +59,8 @@
 
       /* Efecto hover de las tarjetas: solo con mouse (no se queda "pegado" al tocar en el teléfono) */
       @media (hover: hover) and (pointer: fine) {
-        .sec { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
-        .sec:hover { transform: translateY(-4px); border-color: rgba(16, 185, 129, 0.45); box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1), 0 4px 10px rgba(16, 185, 129, 0.08); }
+        .sec { transition: box-shadow 0.25s ease, border-color 0.25s ease; }
+        .sec:hover { border-color: rgba(16, 185, 129, 0.45); box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1), 0 4px 10px rgba(16, 185, 129, 0.08); }
         .sec-ic { transition: background-color 0.25s ease, transform 0.25s ease; }
         .sec:hover .sec-ic { background: #d1fae5; transform: scale(1.08); }
       }
@@ -108,16 +108,24 @@
       .pie p + p { font-size: 0.72rem; margin-top: 0.4rem; }
       .estado { text-align: center; padding: 48px 16px; color: var(--suave); font-weight: 600; }
       .estado button { margin-top: 14px; padding: 10px 20px; border-radius: 12px; background: var(--pizarra); color: #fff; font-weight: 700; }
+      .col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
       @media (min-width: 720px) {
+        :root { --lado: max(32px, calc((100% - 1120px) / 2)); }
         .chips { display: none; } /* en pantallas anchas todo cabe a la vista: la navegación por chips no aporta */
         .sec { scroll-margin-top: calc(var(--barra) + var(--safe-t) + 16px); }
-        .hero { padding-top: 3.5rem; padding-bottom: 3rem; }
+        .sec h2 { font-size: 1.75rem; }
+        .hero { padding-top: 3.5rem; padding-bottom: 3rem; min-height: 280px; display: flex; flex-direction: column; justify-content: center; }
         .hero h1 { font-size: 3.4rem; }
         .hero p { font-size: 1.05rem; }
-        main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; padding-top: 28px; }
+        /* Columnas independientes (las reparte distribuir()): abrir un acordeón no mueve las tarjetas de otra columna */
+        main { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 20px; align-items: start; padding-top: 32px; padding-bottom: 32px; }
         main > .nota, main > .estado { grid-column: 1 / -1; }
-        .acciones { justify-content: center; }
-        .acc { flex: 0 1 320px; }
+        /* Botones de contacto flotantes, sin franja blanca */
+        .acciones { justify-content: center; background: transparent; border-top: 0; pointer-events: none; padding-top: 6px; }
+        .acc { flex: 0 1 320px; pointer-events: auto; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28); }
+      }
+      @media (min-width: 1400px) {
+        :root { --cols: 3; --lado: max(32px, calc((100% - 1280px) / 2)); }
       }
       .toast { position: fixed; left: 50%; bottom: calc(92px + var(--safe-b)); transform: translateX(-50%); background: var(--pizarra); color: #fff; padding: 8px 18px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 50; }
       .toast.ver { opacity: 1; }
@@ -311,9 +319,11 @@
 
         const act = G.actualizado ? new Date(G.actualizado) : null;
         $("#main").innerHTML = secs.length
-          ? secs.map((x) => `<article class="sec" id="${esc(x.id)}"><div class="sec-cab"><div class="sec-ic">${ic(x.s.icono)}</div><h2>${esc(x.titulo)}</h2></div>${x.filas}</article>`).join("") +
+          ? secs.map((x, n) => `<article class="sec" data-orden="${n}" id="${esc(x.id)}"><div class="sec-cab"><div class="sec-ic">${ic(x.s.icono)}</div><h2>${esc(x.titulo)}</h2></div>${x.filas}</article>`).join("") +
             (act && !isNaN(act) ? `<p class="nota">${esc(u("actualizado"))} ${esc(act.toLocaleDateString(u("locale"), { day: "numeric", month: "long", year: "numeric" }))}</p>` : "")
           : `<div class="estado">${esc(u("vacio"))}</div>`;
+
+        distribuir();
 
         // Botones fijos de contacto
         const tactil = window.matchMedia("(pointer: coarse)").matches;
@@ -329,6 +339,30 @@
         actualizarActivo();
         actualizarBorde();
       }
+
+      // En pantallas anchas reparte las tarjetas en 2 o 3 columnas equilibradas por contenido (conserva el orden de lectura);
+      // en teléfono las deja en una sola lista en su orden original.
+      const MQ_ANCHO = window.matchMedia("(min-width: 720px)");
+      const MQ_XL = window.matchMedia("(min-width: 1400px)");
+      function distribuir() {
+        const main = $("#main");
+        if (!main) return;
+        const secs = [...main.querySelectorAll(".sec")].sort((a, b) => a.dataset.orden - b.dataset.orden);
+        const cierre = main.querySelector(".nota, .estado");
+        main.querySelectorAll(".col").forEach((c) => c.remove());
+        if (!MQ_ANCHO.matches || secs.length < 2) { secs.forEach((x) => main.insertBefore(x, cierre)); return; }
+        const n = MQ_XL.matches ? 3 : 2;
+        const cols = Array.from({ length: n }, () => Object.assign(document.createElement("div"), { className: "col" }));
+        const peso = new Array(n).fill(0);
+        secs.forEach((x) => {
+          const i = peso.indexOf(Math.min(...peso));
+          cols[i].append(x);
+          peso[i] += 1.5 + x.querySelectorAll(".fila, summary").length;
+        });
+        cols.filter((c) => c.children.length).forEach((c) => main.insertBefore(c, cierre));
+      }
+      MQ_ANCHO.addEventListener("change", distribuir);
+      MQ_XL.addEventListener("change", distribuir);
 
       // Marca en la barra de chips la sección que se está leyendo
       // (siempre un solo chip; en pantallas anchas, entre las tarjetas de una misma fila gana la tocada, o la primera)
