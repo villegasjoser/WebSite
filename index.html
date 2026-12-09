@@ -1294,6 +1294,12 @@
         flex-direction: column;
         gap: 0.35rem;
       }
+      .btn-airbnb:visited {
+        color: white;
+      }
+      .btn-airbnb-pronto[hidden] {
+        display: none;
+      }
       .btn-airbnb-pronto {
         padding: 0.15rem 0.7rem;
         border-radius: 999px;
@@ -2361,8 +2367,8 @@
           <div class="capacidad-card">
             <span class="capacidad-icon"><svg class="icon-bed" style="color: #8b5cf6" viewBox="0 0 576 512" fill="currentColor" aria-hidden="true"><path d="M32 32c17.7 0 32 14.3 32 32v224h224V160c0-17.7 14.3-32 32-32h160c53 0 96 43 96 96v224c0 17.7-14.3 32-32 32s-32-14.3-32-32v-64H64v64c0 17.7-14.3 32-32 32S0 465.7 0 448V64c0-17.7 14.3-32 32-32m80 160a64 64 0 1 1 128 0 64 64 0 1 1-128 0"/></svg></span>
             <h3 data-i18n="cap_sec1_name">Dormitorio secundario 1</h3>
-            <p data-i18n="cap_sec1_beds">Cama nido</p>
-            <span class="capacidad-badge" data-i18n="cap_sec1_people">2 personas</span>
+            <p data-i18n="cap_sec1_beds">Cama nido + cama plegable</p>
+            <span class="capacidad-badge" data-i18n="cap_sec1_people">3 personas</span>
           </div>
           <div class="capacidad-card">
             <span class="capacidad-icon"><svg class="icon-bed" style="color: #8b5cf6" viewBox="0 0 576 512" fill="currentColor" aria-hidden="true"><path d="M32 32c17.7 0 32 14.3 32 32v224h224V160c0-17.7 14.3-32 32-32h160c53 0 96 43 96 96v224c0 17.7-14.3 32-32 32s-32-14.3-32-32v-64H64v64c0 17.7-14.3 32-32 32S0 465.7 0 448V64c0-17.7 14.3-32 32-32m80 160a64 64 0 1 1 128 0 64 64 0 1 1-128 0"/></svg></span>
@@ -2374,7 +2380,7 @@
             <span class="capacidad-icon"><svg class="icon-bed" style="color: #8b5cf6; width: 1.25em" viewBox="0 0 640 512" fill="currentColor" aria-hidden="true"><path d="M144 272c0-47.3-34.2-86.6-79.2-94.5C72 113.6 126.2 64 192 64h256c65.8 0 120 49.6 127.2 113.5-45 8-79.2 47.2-79.2 94.5v32H144zM0 384V272c0-26.5 21.5-48 48-48s48 21.5 48 48v80h448v-80c0-26.5 21.5-48 48-48s48 21.5 48 48v112c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64"/></svg></span>
             <h3 data-i18n="cap_office_name">Oficina</h3>
             <p data-i18n="cap_office_beds">Sofá cama</p>
-            <span class="capacidad-badge" data-i18n="cap_office_people">1 persona</span>
+            <span class="capacidad-badge" data-i18n="cap_office_people">+1 eventual</span>
           </div>
         </div>
 
@@ -2388,7 +2394,7 @@
         </div>
 
         <p class="nota" data-i18n-html="cap_note" data-prefix='<i class="bi bi-lightbulb-fill" style="color: #eab308; margin-right: 6px"></i>'>
-          <i class="bi bi-lightbulb-fill" style="color: #eab308; margin-right: 6px"></i><strong>Nota:</strong> Esta capacidad está pensada para garantizar una estancia confortable. Si necesitas alojar un grupo diferente, <strong>consúltanos previamente</strong> y con gusto te ayudaremos.
+          <i class="bi bi-lightbulb-fill" style="color: #eab308; margin-right: 6px"></i><strong>Nota:</strong> El precio base incluye hasta 4 personas, y se suma un cargo por cada persona adicional hasta completar 8. Si necesitas alojar un grupo diferente, <strong>consúltanos previamente</strong> y con gusto te ayudaremos.
         </p>
       </section>
 
@@ -2454,16 +2460,23 @@
             >Consultar por WhatsApp</a
           >
 
-          <button
-            type="button"
+          <!-- Enlace real del anuncio. Mientras AIRBNB_DISPONIBLE sea false
+               (ver script), el clic abre el aviso "Muy pronto" en lugar de
+               navegar. Al publicar: cambia AIRBNB_DISPONIBLE a true. -->
+          <a
+            id="btnAirbnb"
+            href="https://airbnb.co.cr/h/villaaliris"
+            target="_blank"
+            rel="noopener noreferrer"
             class="btn-contacto btn-airbnb"
-            onclick="abrirModalAirbnb()"
+            aria-haspopup="dialog"
+            onclick="return clicAirbnb(event)"
           >
             <span data-i18n="btn_airbnb">Reservar en Airbnb</span>
             <span class="btn-airbnb-pronto" data-i18n="btn_airbnb_soon"
               >Próximamente</span
             >
-          </button>
+          </a>
         </div>
 
         <div class="contacto-botones-secundarios">
@@ -2688,7 +2701,7 @@
           <details class="faq-item">
             <summary data-i18n="faq_q4">¿Cuántas personas pueden hospedarse?</summary>
             <div class="faq-respuesta" data-i18n-html="faq_a4">
-              La villa está diseñada para alojar cómodamente hasta <strong>8 personas</strong>, en 3 dormitorios y una oficina con sofá cama. Si tu grupo es diferente, consúltanos antes de reservar.
+              La villa está diseñada para alojar cómodamente hasta <strong>8 personas</strong> en sus 3 dormitorios. El precio base incluye hasta 4 personas, con un cargo adicional por cada persona extra hasta completar 8. La oficina cuenta con un sofá cama para un huésped eventual. Si tu grupo es diferente, consúltanos antes de reservar.
             </div>
           </details>
           <details class="faq-item">
@@ -2759,7 +2772,7 @@
 
           <div class="regla-item">
             <h4 data-i18n="rules_capacity_title">Capacidad</h4>
-            <p data-i18n="rules_capacity_text">Máximo 8 personas. Si esperas visitas, avísanos antes.</p>
+            <p data-i18n="rules_capacity_text">Máximo 8 personas. Si tu grupo es mayor o esperas visitas, consúltanos antes de reservar.</p>
           </div>
           <div class="regla-item">
             <h4 data-i18n="rules_quiet_title">Silencio</h4>
@@ -2980,7 +2993,7 @@
       const GALERIA = [
         { area: "piscina", archivo: "herogrid", alt: "Piscina", claveAlt: "gallery_piscina", destacada: true },
         { area: "piscina", archivo: "piscina", alt: "Área de piscina", claveAlt: "gallery_areapiscina" },
-        { area: "piscina", archivo: "piscina-casa", alt: "Camastro", claveAlt: "gallery_sunchairs" },
+        { area: "piscina", archivo: "piscina-casa", alt: "Tumbona", claveAlt: "gallery_sunchairs" },
         { area: "fachada", archivo: "fachada", alt: "Fachada de Villa Aliris", claveAlt: "gallery_fachada" },
         { area: "fachada", archivo: "frente", alt: "Frente de Villa Aliris", claveAlt: "gallery_frente" },
         { area: "fachada", archivo: "fuente", alt: "Fuente", claveAlt: "gallery_fuente" },
@@ -3690,6 +3703,28 @@
       function tr(clave, respaldo) {
         return (traducciones[currentLang] || {})[clave] || respaldo;
       }
+
+      // INTERRUPTOR: cambia a true cuando el anuncio esté publicado en Airbnb.
+      // false = el botón muestra "Próximamente" y abre el aviso/formulario.
+      // true  = el botón abre el enlace de Airbnb y oculta la etiqueta.
+      const AIRBNB_DISPONIBLE = true;
+
+      function clicAirbnb(e) {
+        if (AIRBNB_DISPONIBLE) return true; // navega al enlace normalmente
+        e.preventDefault();
+        abrirModalAirbnb();
+        return false;
+      }
+
+      (function iniciarBotonAirbnb() {
+        const btn = document.getElementById("btnAirbnb");
+        if (!btn) return;
+        if (AIRBNB_DISPONIBLE) {
+          btn.removeAttribute("aria-haspopup");
+          const pronto = btn.querySelector(".btn-airbnb-pronto");
+          if (pronto) pronto.hidden = true;
+        }
+      })();
 
       function abrirModalAirbnb() {
         const modal = document.getElementById("airbnbModal");
