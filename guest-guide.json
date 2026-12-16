@@ -95,9 +95,9 @@
             "pt": "Acesso"
           },
           "valor": {
-            "es": "Portón eléctrico (código enviado por Airbnb)",
-            "en": "Electric gate (code sent through Airbnb)",
-            "pt": "Portão elétrico (código enviado pelo Airbnb)"
+            "es": "Caja de Seguridad (código enviado por Airbnb)",
+            "en": "Lockbox (code sent through Airbnb)",
+            "pt": "Caixa de segurança (código enviado pelo Airbnb)"
           },
           "copiable": false
         }
@@ -372,9 +372,9 @@
             "foto": {
               "imagen": "Images/Controles/controles.jpg",
               "texto": {
-                "es": "Los controles de las luces LED son iguales. Para la terraza, use el que tiene la etiqueta «LED Terraza».",
-                "en": "The LED light remotes look the same. For the terrace, use the one labeled “LED Terraza”.",
-                "pt": "Os controles das luzes LED são iguais. Para o terraço, use o que tem a etiqueta “LED Terraza”."
+                "es": "Los controles de las luces LED son iguales. Para la terraza, use el que tiene la etiqueta «Terraza».",
+                "en": "The LED light remotes look the same. For the terrace, use the one labeled “Terraza”.",
+                "pt": "Os controles das luzes LED são iguais. Para o terraço, use o que tem a etiqueta “Terraza”."
               }
             }
           }
@@ -387,9 +387,9 @@
             "pt": "Luzes LED — Terraço"
           },
           "detalle": {
-            "es": "Use el control etiquetado «LED Terraza». Para uso nocturno: no las deje encendidas de día.",
-            "en": "Use the remote labeled “LED Terraza”. For nighttime use: please do not leave them on during the day.",
-            "pt": "Use o controle identificado como “LED Terraza”. Para uso noturno: não as deixe acesas durante o dia."
+            "es": "Use el control etiquetado «Terraza». Para uso nocturno: no las deje encendidas de día.",
+            "en": "Use the remote labeled “Terraza”. For nighttime use: please do not leave them on during the day.",
+            "pt": "Use o controle identificado como “Terraza”. Para uso noturno: não as deixe acesas durante o dia."
           }
         },
         {
@@ -439,9 +439,9 @@
             "pt": "Luzes internas da piscina"
           },
           "detalle": {
-            "es": "Use el control etiquetado «Luces Piscina». Cambia colores. Úselas preferiblemente de noche. No las manipule desde dentro del agua.",
-            "en": "Use the remote labeled “Luces Piscina”. It changes colors. Best used at night. Do not operate it from inside the water.",
-            "pt": "Use o controle identificado como “Luces Piscina”. Muda cores. De preferência, use à noite. Não manuseie de dentro da água."
+            "es": "Use el control etiquetado «Piscina». Cambia colores. Úselas preferiblemente de noche. No las manipule desde dentro del agua.",
+            "en": "Use the remote labeled “Piscina”. It changes colors. Best used at night. Do not operate it from inside the water.",
+            "pt": "Use o controle identificado como “Piscina”. Muda cores. De preferência, use à noite. Não manuseie de dentro da água."
           },
           "manual": {
             "tipo": "foto",
@@ -459,9 +459,9 @@
                   "pt": "Ligar e desligar"
                 },
                 "texto": {
-                  "es": "Enciende o apaga las luces de la piscina.",
-                  "en": "Turns the pool lights on or off.",
-                  "pt": "Liga ou desliga as luzes da piscina."
+                  "es": "Enciende o apaga las luces de la piscina. Para apagarlas, saque la antena del control y presione ON/OFF varias veces, hasta que las luces queden completamente apagadas.",
+                  "en": "Turns the pool lights on or off. To turn them off, pull out the remote's antenna and press ON/OFF several times until the lights are completely off.",
+                  "pt": "Liga ou desliga as luzes da piscina. Para desligá-las, puxe a antena do controle e pressione ON/OFF várias vezes, até que as luzes fiquem completamente apagadas."
                 }
               },
               {
