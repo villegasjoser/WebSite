@@ -294,19 +294,89 @@
             "es": "Todos los controles remotos se encuentran juntos en la gaveta de la mesa de TV.",
             "en": "All the remote controls are kept together in the TV stand drawer.",
             "pt": "Todos os controles remotos ficam juntos na gaveta da mesa da TV."
-          }
-        },
-        {
-          "icono": "luz",
-          "texto": {
-            "es": "Luces LED — Sala de TV",
-            "en": "LED lights — TV room",
-            "pt": "Luzes LED — Sala de TV"
           },
-          "detalle": {
-            "es": "Use el control etiquetado «LED Sala». Cambia colores y modos. Favor apagar cuando no se use.",
-            "en": "Use the remote labeled “LED Sala”. It changes colors and modes. Please turn off when not in use.",
-            "pt": "Use o controle identificado como “LED Sala”. Muda cores e modos. Por favor, desligue quando não estiver em uso."
+          "manual": {
+            "tipo": "rgb",
+            "zonas": [
+              {
+                "id": "onoff",
+                "titulo": {
+                  "es": "Encender y apagar",
+                  "en": "Turn on and off",
+                  "pt": "Ligar e desligar"
+                },
+                "texto": {
+                  "es": "El botón rojo (OFF) apaga la luz y el verde (ON) la enciende. Apunte el control hacia la luz.",
+                  "en": "The red button (OFF) turns the light off and the green one (ON) turns it on. Point the remote at the light.",
+                  "pt": "O botão vermelho (OFF) apaga a luz e o verde (ON) acende. Aponte o controle para a luz."
+                }
+              },
+              {
+                "id": "brillo",
+                "titulo": {
+                  "es": "Brillo",
+                  "en": "Brightness",
+                  "pt": "Brilho"
+                },
+                "texto": {
+                  "es": "La flecha hacia arriba sube la intensidad y la de abajo la baja. Presione varias veces hasta el nivel deseado.",
+                  "en": "The up arrow makes the light brighter and the down arrow dims it. Press several times until you reach the level you like.",
+                  "pt": "A seta para cima aumenta a intensidade e a de baixo diminui. Pressione várias vezes até o nível desejado."
+                }
+              },
+              {
+                "id": "rgbw",
+                "titulo": {
+                  "es": "Colores básicos y blanco",
+                  "en": "Basic colors and white",
+                  "pt": "Cores básicas e branco"
+                },
+                "texto": {
+                  "es": "R es rojo, G es verde y B es azul. La W es luz blanca.",
+                  "en": "R is red, G is green and B is blue. W is white light.",
+                  "pt": "R é vermelho, G é verde e B é azul. W é luz branca."
+                }
+              },
+              {
+                "id": "colores",
+                "titulo": {
+                  "es": "Más colores",
+                  "en": "More colors",
+                  "pt": "Mais cores"
+                },
+                "texto": {
+                  "es": "Cada columna parte de un color base (rojo, verde o azul) y avanza hacia tonos intermedios como naranja, amarillo, celeste o morado. Toque el que prefiera.",
+                  "en": "Each column starts from a base color (red, green or blue) and moves toward in-between shades such as orange, yellow, light blue or purple. Tap the one you like.",
+                  "pt": "Cada coluna parte de uma cor base (vermelho, verde ou azul) e segue para tons intermediários como laranja, amarelo, azul-claro ou roxo. Toque na que preferir."
+                }
+              },
+              {
+                "id": "modos",
+                "titulo": {
+                  "es": "Modos animados",
+                  "en": "Animated modes",
+                  "pt": "Modos animados"
+                },
+                "texto": {
+                  "es": "FLASH cambia de color de golpe, STROBE parpadea rápido, FADE pasa suavemente de un color a otro y SMOOTH hace un cambio gradual continuo. Para volver a un color fijo, toque cualquier color. Evite STROBE si alguien es sensible a las luces intermitentes.",
+                  "en": "FLASH jumps between colors, STROBE flashes quickly, FADE moves softly from one color to another and SMOOTH changes gradually and continuously. To go back to a fixed color, tap any color. Avoid STROBE if anyone is sensitive to flashing lights.",
+                  "pt": "FLASH muda de cor de repente, STROBE pisca rápido, FADE passa suavemente de uma cor para outra e SMOOTH faz uma mudança gradual contínua. Para voltar a uma cor fixa, toque em qualquer cor. Evite o STROBE se alguém for sensível a luzes piscantes."
+                }
+              }
+            ],
+            "consejos": {
+              "es": "Apunte directamente a la luz y acérquese un poco. Si sigue sin responder, cambie el ángulo o avise por WhatsApp al anfitrión.",
+              "en": "Point the remote straight at the light and move a little closer. If it still doesn't respond, change the angle or message the host on WhatsApp.",
+              "pt": "Aponte o controle direto para a luz e chegue um pouco mais perto. Se continuar sem responder, mude o ângulo ou avise o anfitrião pelo WhatsApp."
+            },
+            "foto": {
+              "imagen": "Images/Controles/controles.jpg",
+              "texto": {
+                "es": "Los controles de las luces LED son iguales. Para la terraza, use el que tiene la etiqueta «LED Terraza».",
+                "en": "The LED light remotes look the same. For the terrace, use the one labeled “LED Terraza”.",
+                "pt": "Os controles das luzes LED são iguais. Para o terraço, use o que tem a etiqueta “LED Terraza”."
+              }
+            }
           }
         },
         {
@@ -333,6 +403,32 @@
             "es": "Use el control etiquetado «Fuente». Apáguela cuando no haya nadie cerca. Ahorremos energía.",
             "en": "Use the remote labeled “Fuente”. Turn it off when no one is nearby. Let’s save energy.",
             "pt": "Use o controle identificado como “Fuente”. Desligue quando não houver ninguém por perto. Vamos economizar energia."
+          },
+          "manual": {
+            "tipo": "pasos",
+            "pasos": [
+              {
+                "imagen": "Images/Controles/fuente-on.jpg",
+                "texto": {
+                  "es": "Encender: apunte el control al receptor y presione el botón verde ON. Se enciende una luz azul en el receptor.",
+                  "en": "Turn on: point the remote at the receiver and press the green ON button. A blue light turns on at the receiver.",
+                  "pt": "Ligar: aponte o controle para o receptor e pressione o botão verde ON. Uma luz azul acende no receptor."
+                }
+              },
+              {
+                "imagen": "Images/Controles/fuente-off.jpg",
+                "texto": {
+                  "es": "Apagar: presione el botón rojo OFF. La luz azul del receptor se apaga.",
+                  "en": "Turn off: press the red OFF button. The blue light at the receiver goes out.",
+                  "pt": "Desligar: pressione o botão vermelho OFF. A luz azul do receptor se apaga."
+                }
+              }
+            ],
+            "consejos": {
+              "es": "Apunte el control al receptor y acérquese un poco. Si sigue sin responder, avise por WhatsApp al anfitrión.",
+              "en": "Point the remote at the receiver and move a little closer. If it still doesn't respond, message the host on WhatsApp.",
+              "pt": "Aponte o controle para o receptor e chegue um pouco mais perto. Se continuar sem responder, avise o anfitrião pelo WhatsApp."
+            }
           }
         },
         {
@@ -346,6 +442,292 @@
             "es": "Use el control etiquetado «Luces Piscina». Cambia colores. Úselas preferiblemente de noche. No las manipule desde dentro del agua.",
             "en": "Use the remote labeled “Luces Piscina”. It changes colors. Best used at night. Do not operate it from inside the water.",
             "pt": "Use o controle identificado como “Luces Piscina”. Muda cores. De preferência, use à noite. Não manuseie de dentro da água."
+          },
+          "manual": {
+            "tipo": "foto",
+            "imagen": "Images/Controles/piscina.jpg",
+            "ancho": 200,
+            "zonas": [
+              {
+                "x": 20.4,
+                "y": 15.3,
+                "w": 23.5,
+                "h": 9.6,
+                "titulo": {
+                  "es": "Encender y apagar",
+                  "en": "Turn on and off",
+                  "pt": "Ligar e desligar"
+                },
+                "texto": {
+                  "es": "Enciende o apaga las luces de la piscina.",
+                  "en": "Turns the pool lights on or off.",
+                  "pt": "Liga ou desliga as luzes da piscina."
+                }
+              },
+              {
+                "x": 21.4,
+                "y": 28.8,
+                "w": 24.5,
+                "h": 23.5,
+                "titulo": {
+                  "es": "Programa (P+ / P−)",
+                  "en": "Program (P+ / P−)",
+                  "pt": "Programa (P+ / P−)"
+                },
+                "texto": {
+                  "es": "Pasa al programa siguiente (P+) o al anterior (P−): colores y efectos.",
+                  "en": "Moves to the next (P+) or previous (P−) program: colors and effects.",
+                  "pt": "Passa para o programa seguinte (P+) ou anterior (P−): cores e efeitos."
+                }
+              },
+              {
+                "x": 50,
+                "y": 28.2,
+                "w": 24.5,
+                "h": 23.8,
+                "titulo": {
+                  "es": "Velocidad (S+ / S−)",
+                  "en": "Speed (S+ / S−)",
+                  "pt": "Velocidade (S+ / S−)"
+                },
+                "texto": {
+                  "es": "Hace los efectos más rápidos (S+) o más lentos (S−).",
+                  "en": "Makes the effects faster (S+) or slower (S−).",
+                  "pt": "Deixa os efeitos mais rápidos (S+) ou mais lentos (S−)."
+                }
+              },
+              {
+                "x": 48,
+                "y": 15.9,
+                "w": 23.9,
+                "h": 9.1,
+                "titulo": {
+                  "es": "RESET",
+                  "en": "RESET",
+                  "pt": "RESET"
+                },
+                "texto": {
+                  "es": "Devuelve las luces a su configuración inicial. Úselo solo si algo quedó raro.",
+                  "en": "Returns the lights to their initial setting. Use it only if something looks wrong.",
+                  "pt": "Devolve as luzes à configuração inicial. Use apenas se algo ficar estranho."
+                }
+              }
+            ],
+            "consejos": {
+              "es": "Apunte el control hacia las luces y acérquese un poco. No lo use desde dentro del agua. Si no responde, avise por WhatsApp al anfitrión.",
+              "en": "Point the remote toward the lights and move a little closer. Do not use it from inside the water. If it doesn't respond, message the host on WhatsApp.",
+              "pt": "Aponte o controle para as luzes e chegue um pouco mais perto. Não use de dentro da água. Se não responder, avise o anfitrião pelo WhatsApp."
+            }
+          }
+        },
+        {
+          "icono": "aire",
+          "texto": {
+            "es": "Abanicos y lámparas",
+            "en": "Ceiling fans and lamps",
+            "pt": "Ventiladores de teto e luminárias"
+          },
+          "detalle": {
+            "es": "Use el control negro de abanicos y lámparas. Apúntelo al receptor negro de la pared. Por favor apague abanicos y luces al salir de la habitación.",
+            "en": "Use the black fan and lamp remote. Point it at the black receiver on the wall. Please turn fans and lights off when you leave the room.",
+            "pt": "Use o controle preto dos ventiladores e luminárias. Aponte para o receptor preto na parede. Por favor, desligue ventiladores e luzes ao sair do cômodo."
+          },
+          "manual": {
+            "tipo": "foto",
+            "imagen": "Images/Controles/abanico.jpg",
+            "ancho": 240,
+            "zonas": [
+              {
+                "x": 11.3,
+                "y": 10.2,
+                "w": 27,
+                "h": 8.4,
+                "titulo": {
+                  "es": "Luz: encender y apagar",
+                  "en": "Light on/off",
+                  "pt": "Luz: ligar e desligar"
+                },
+                "texto": {
+                  "es": "Enciende o apaga la lámpara.",
+                  "en": "Turns the lamp on or off.",
+                  "pt": "Liga ou desliga a luminária."
+                }
+              },
+              {
+                "x": 71.4,
+                "y": 9.4,
+                "w": 27.8,
+                "h": 8.6,
+                "titulo": {
+                  "es": "Apagar todo (ALL OFF)",
+                  "en": "Turn everything off (ALL OFF)",
+                  "pt": "Desligar tudo (ALL OFF)"
+                },
+                "texto": {
+                  "es": "Apaga el abanico y la luz al mismo tiempo.",
+                  "en": "Turns off the fan and the light at the same time.",
+                  "pt": "Desliga o ventilador e a luz ao mesmo tempo."
+                }
+              },
+              {
+                "x": 15.3,
+                "y": 75,
+                "w": 18.3,
+                "h": 21.7,
+                "titulo": {
+                  "es": "Brillo de la luz",
+                  "en": "Light brightness",
+                  "pt": "Brilho da luz"
+                },
+                "texto": {
+                  "es": "+ sube y − baja la intensidad de la luz.",
+                  "en": "+ raises and − lowers the light intensity.",
+                  "pt": "+ aumenta e − diminui a intensidade da luz."
+                }
+              },
+              {
+                "x": 48.8,
+                "y": 75,
+                "w": 18.4,
+                "h": 21.7,
+                "titulo": {
+                  "es": "Tono de la luz (K)",
+                  "en": "Light tone (K)",
+                  "pt": "Tom da luz (K)"
+                },
+                "texto": {
+                  "es": "+ y − cambian la luz entre más cálida (amarilla) y más fría (blanca).",
+                  "en": "+ and − change the light between warmer (yellow) and cooler (white).",
+                  "pt": "+ e − mudam a luz entre mais quente (amarela) e mais fria (branca)."
+                }
+              },
+              {
+                "x": 14.1,
+                "y": 21.3,
+                "w": 82.2,
+                "h": 11,
+                "titulo": {
+                  "es": "Sentido de giro (F / R)",
+                  "en": "Direction (F / R)",
+                  "pt": "Sentido de giro (F / R)"
+                },
+                "texto": {
+                  "es": "F hace girar las aspas hacia adelante y R en reversa.",
+                  "en": "F spins the blades forward and R in reverse.",
+                  "pt": "F gira as pás para a frente e R em reverso."
+                }
+              },
+              {
+                "x": 12.5,
+                "y": 36.2,
+                "w": 87.5,
+                "h": 35.1,
+                "titulo": {
+                  "es": "Velocidad (1 a 6)",
+                  "en": "Speed (1 to 6)",
+                  "pt": "Velocidade (1 a 6)"
+                },
+                "texto": {
+                  "es": "Los números del 1 al 6 eligen la velocidad del abanico: 1 es la más baja y 6 la más alta.",
+                  "en": "Numbers 1 to 6 set the fan speed: 1 is the lowest and 6 the highest.",
+                  "pt": "Os números de 1 a 6 escolhem a velocidade do ventilador: 1 é a mais baixa e 6 a mais alta."
+                }
+              },
+              {
+                "x": 36.7,
+                "y": 43.4,
+                "w": 39.1,
+                "h": 20.5,
+                "titulo": {
+                  "es": "Apagar el abanico (FAN OFF)",
+                  "en": "Turn the fan off (FAN OFF)",
+                  "pt": "Desligar o ventilador (FAN OFF)"
+                },
+                "texto": {
+                  "es": "El botón central apaga solo el abanico. No lo mantenga presionado: también sirve para emparejar el control (PAIR CODE).",
+                  "en": "The center button turns off only the fan. Don't hold it down: it is also used to pair the remote (PAIR CODE).",
+                  "pt": "O botão central desliga apenas o ventilador. Não o mantenha pressionado: também serve para emparelhar o controle (PAIR CODE)."
+                }
+              }
+            ],
+            "consejos": {
+              "es": "Apunte el control hacia el receptor de la pared y acérquese un poco. Si sigue sin responder, avise por WhatsApp al anfitrión.",
+              "en": "Point the remote at the wall receiver and move a little closer. If it still doesn't respond, message the host on WhatsApp.",
+              "pt": "Aponte o controle para o receptor da parede e chegue um pouco mais perto. Se continuar sem responder, avise o anfitrião pelo WhatsApp."
+            }
+          }
+        },
+        {
+          "icono": "cubiertos",
+          "texto": {
+            "es": "Cocina de inducción",
+            "en": "Induction cooktop",
+            "pt": "Fogão de indução"
+          },
+          "detalle": {
+            "es": "Solo calienta con ollas y sartenes aptas para inducción: un imán debe pegarse a la base. El vidrio sigue caliente después de usarlo; si ve una «H» o un aviso de calor, no lo toque. Nunca la deje sin atención y apáguela siempre al terminar.",
+            "en": "It only heats induction-ready pots and pans: a magnet should stick to the base. The glass stays hot after use; if you see an “H” or a heat warning, do not touch it. Never leave it unattended and always turn it off when you finish.",
+            "pt": "Só aquece panelas e frigideiras próprias para indução: um ímã deve grudar na base. O vidro continua quente após o uso; se vir um “H” ou um aviso de calor, não toque. Nunca deixe sem supervisão e sempre desligue ao terminar."
+          },
+          "manual": {
+            "tipo": "foto",
+            "imagen": "Images/Controles/cocina.jpg",
+            "ancho": 420,
+            "zonas": [
+              {
+                "x": 74.6,
+                "y": 48,
+                "w": 6.5,
+                "h": 24,
+                "titulo": {
+                  "es": "Encender y apagar",
+                  "en": "Turn on and off",
+                  "pt": "Ligar e desligar"
+                },
+                "texto": {
+                  "es": "Toque el símbolo de encendido (círculo con una raya, esquina inferior derecha) para encender la placa. Al terminar, baje las zonas hasta apagarlas y toque este símbolo otra vez.",
+                  "en": "Touch the power symbol (circle with a line, lower right corner) to turn the cooktop on. When you finish, turn the zones all the way down and touch this symbol again.",
+                  "pt": "Toque no símbolo de ligar (círculo com um traço, canto inferior direito) para ligar a placa. Ao terminar, baixe as zonas até desligá-las e toque novamente neste símbolo."
+                }
+              },
+              {
+                "x": 7,
+                "y": 13.3,
+                "w": 48.5,
+                "h": 60,
+                "titulo": {
+                  "es": "Nivel de calor (− / +)",
+                  "en": "Heat level (− / +)",
+                  "pt": "Nível de calor (− / +)"
+                },
+                "texto": {
+                  "es": "Con una olla centrada en la zona, toque + para subir el calor y − para bajarlo. Cada zona tiene su propio par − / +. Para apagar una zona, bájela con − hasta que se apague.",
+                  "en": "With a pot centered on the zone, touch + to raise the heat and − to lower it. Each zone has its own − / + pair. To turn a zone off, lower it with − until it switches off.",
+                  "pt": "Com uma panela centralizada na zona, toque em + para aumentar o calor e em − para diminuir. Cada zona tem seu próprio par − / +. Para desligar uma zona, baixe com − até desligar."
+                }
+              },
+              {
+                "x": 59.8,
+                "y": 48,
+                "w": 6.5,
+                "h": 24,
+                "titulo": {
+                  "es": "Bloqueo",
+                  "en": "Lock",
+                  "pt": "Bloqueio"
+                },
+                "texto": {
+                  "es": "El candado bloquea los controles para evitar cambios accidentales. Tóquelo para bloquear o desbloquear (si no responde, manténgalo presionado unos segundos). Si los botones no responden, revise que no estén bloqueados.",
+                  "en": "The padlock locks the controls to prevent accidental changes. Touch it to lock or unlock (if it doesn't respond, hold it for a few seconds). If the buttons don't respond, check that they are not locked.",
+                  "pt": "O cadeado bloqueia os controles para evitar mudanças acidentais. Toque para bloquear ou desbloquear (se não responder, mantenha pressionado por alguns segundos). Se os botões não responderem, verifique se não estão bloqueados."
+                }
+              }
+            ],
+            "consejos": {
+              "es": "Seque y limpie los controles y toque con la yema del dedo. Revise que no estén bloqueados. Si la pantalla parpadea, la olla no es apta para inducción o no está centrada.",
+              "en": "Dry and clean the controls and touch with the pad of your finger. Check they are not locked. If the display flashes, the pot is not induction-ready or is not centered.",
+              "pt": "Seque e limpe os controles e toque com a ponta macia do dedo. Verifique se não estão bloqueados. Se o visor piscar, a panela não é própria para indução ou não está centralizada."
+            }
           }
         }
       ]
