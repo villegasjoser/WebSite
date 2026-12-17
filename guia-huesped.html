@@ -162,6 +162,30 @@
       .man-fig { margin: 12px 0 0; }
       .man-fig img { width: 100%; height: auto; display: block; border-radius: 12px; }
       .man-fig figcaption { margin-top: 6px; font-size: 0.82rem; color: #475569; }
+
+      /* Filas con manual: abren un panel (modal en escritorio y tablet, hoja inferior en móvil) */
+      button.fila { width: 100%; background: none; text-align: left; justify-content: flex-start; gap: 12px; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+      button.fila span { flex: 1; }
+      button.fila .chev { transform: rotate(-90deg); }
+      @media (hover: hover) and (pointer: fine) { button.fila:hover { background: #f8fafc; } }
+      dialog#dlg { border: 0; padding: 0; border-radius: 20px; width: min(780px, calc(100% - 32px)); max-height: min(90vh, 900px); max-height: min(90dvh, 900px); background: #fff; color: var(--texto); box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35); overflow: hidden; }
+      dialog#dlg[open] { display: flex; flex-direction: column; }
+      dialog#dlg::backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(2px); }
+      @media (prefers-reduced-motion: no-preference) { dialog#dlg[open] { animation: sube 0.25s ease; } }
+      @keyframes sube { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+      .dlg-cab { flex-shrink: 0; background: #fff; }
+      .dlg-x { margin-left: auto; flex-shrink: 0; width: 38px; height: 38px; border-radius: 50%; background: #f1f5f9; color: var(--pizarra); font-size: 1.4rem; line-height: 1; }
+      .dlg-cuerpo { padding: 16px 20px calc(24px + var(--safe-b)); overflow-y: auto; overscroll-behavior: contain; }
+      .dlg-cuerpo > p { margin: 0; font-size: 0.95rem; color: #475569; white-space: pre-line; }
+      .dlg-cuerpo .man { gap: 20px 28px; }
+      .dlg-cuerpo .man-rc:not(.man-foto) { flex-basis: 210px; max-width: 210px; }
+      .man-foto { max-width: min(100%, var(--w, 260px)); }
+      .dlg-cuerpo .man-foto { max-width: min(100%, calc(var(--w, 260px) * 1.25)); }
+      .dlg-cuerpo .man-zs { flex: 1 1 260px; }
+      @media (max-width: 600px) {
+        dialog#dlg { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 20px 20px 0 0; max-height: 92vh; max-height: 92dvh; }
+        .dlg-cuerpo .man-rc:not(.man-foto) { flex-basis: 170px; max-width: 170px; }
+      }
     </style>
   </head>
   <body>
@@ -182,6 +206,7 @@
     </div>
     <div class="toast" id="toast" role="status"></div>
 
+    <dialog id="dlg" aria-labelledby="dlg-t"></dialog>
     <script>
       // La guía se lee del archivo JSON publicado junto a esta página; si no existe, de la API del servidor
       const FUENTES = ["guest-guide.json", "/api/guia"];
@@ -190,9 +215,9 @@
       const IDIOMAS = { es: "ES", en: "EN", pt: "PT" };
 
       const UI = {
-        es: { titulo: "Guía del huésped", cargando: "Cargando la guía…", error: "No se pudo cargar la guía.", reintentar: "Reintentar", actualizado: "Actualizado el", vacio: "La guía aún no tiene contenido.", copiar: "Copiar", copiado: "Copiado", llegar: "Cómo llegar", vermas: "Sitio web", locale: "es-CR", tocar: "Toque un número para ver qué hace", noresp: "Si no responde", pieDerechos: "Todos los derechos reservados.", pieLoc: "Guanacaste, Costa Rica" },
-        en: { titulo: "Guest guide", cargando: "Loading the guide…", error: "The guide could not be loaded.", reintentar: "Try again", actualizado: "Updated on", vacio: "The guide has no content yet.", copiar: "Copy", copiado: "Copied", llegar: "Directions", vermas: "Website", locale: "en-US", tocar: "Tap a number to see what it does", noresp: "If it doesn’t respond", pieDerechos: "All rights reserved.", pieLoc: "Guanacaste, Costa Rica" },
-        pt: { titulo: "Guia do hóspede", cargando: "Carregando o guia…", error: "Não foi possível carregar o guia.", reintentar: "Tentar de novo", actualizado: "Atualizado em", vacio: "O guia ainda não tem conteúdo.", copiar: "Copiar", copiado: "Copiado", llegar: "Como chegar", vermas: "Site", locale: "pt-BR", tocar: "Toque em um número para ver o que faz", noresp: "Se não responder", pieDerechos: "Todos os direitos reservados.", pieLoc: "Guanacaste, Costa Rica" },
+        es: { titulo: "Guía del huésped", cargando: "Cargando la guía…", error: "No se pudo cargar la guía.", reintentar: "Reintentar", actualizado: "Actualizado el", vacio: "La guía aún no tiene contenido.", copiar: "Copiar", copiado: "Copiado", llegar: "Cómo llegar", vermas: "Sitio web", locale: "es-CR", tocar: "Toque un número para ver qué hace", noresp: "Si no responde", cerrar: "Cerrar", pieDerechos: "Todos los derechos reservados.", pieLoc: "Guanacaste, Costa Rica" },
+        en: { titulo: "Guest guide", cargando: "Loading the guide…", error: "The guide could not be loaded.", reintentar: "Try again", actualizado: "Updated on", vacio: "The guide has no content yet.", copiar: "Copy", copiado: "Copied", llegar: "Directions", vermas: "Website", locale: "en-US", tocar: "Tap a number to see what it does", noresp: "If it doesn’t respond", cerrar: "Close", pieDerechos: "All rights reserved.", pieLoc: "Guanacaste, Costa Rica" },
+        pt: { titulo: "Guia do hóspede", cargando: "Carregando o guia…", error: "Não foi possível carregar o guia.", reintentar: "Tentar de novo", actualizado: "Atualizado em", vacio: "O guia ainda não tem conteúdo.", copiar: "Copiar", copiado: "Copiado", llegar: "Como chegar", vermas: "Site", locale: "pt-BR", tocar: "Toque em um número para ver o que faz", noresp: "Se não responder", cerrar: "Fechar", pieDerechos: "Todos os direitos reservados.", pieLoc: "Guanacaste, Costa Rica" },
       };
 
       // Mismos nombres de ícono que usa la página de edición
@@ -350,7 +375,7 @@
         }).join("");
         const lista = zs.map((z, i) => `<button type="button" class="zn" data-z="${i}" aria-pressed="${i === 0}"><b>${i + 1}</b>${esc(t(z.titulo))}</button><div class="zt">${esc(t(z.texto))}</div>`).join("");
         const tip = t(m.consejos);
-        return figHtml(m) + `<div class="man"><div class="man-rc${foto ? " man-foto" : ""}"${foto ? ` style="max-width:min(100%,${+m.ancho || 260}px)"` : ""}>${foto ? `<img src="${esc(m.imagen)}" alt="" loading="lazy" />${hot}` : `<svg viewBox="0 0 200 360" role="img" aria-label="${esc(t(zs[0].titulo))}">${arteControl()}${hot}</svg>`}</div>` +
+        return figHtml(m) + `<div class="man"><div class="man-rc${foto ? " man-foto" : ""}"${foto ? ` style="--w:${+m.ancho || 260}px"` : ""}>${foto ? `<img src="${esc(m.imagen)}" alt="" loading="lazy" />${hot}` : `<svg viewBox="0 0 200 360" role="img" aria-label="${esc(t(zs[0].titulo))}">${arteControl()}${hot}</svg>`}</div>` +
           `<div class="man-zs"><div class="man-hint">${esc(u("tocar"))}</div>${lista}</div>` +
           (tip ? `<div class="man-tip"><strong>${esc(u("noresp"))}:</strong> ${esc(tip)}</div>` : "") + `</div>`;
       }
@@ -370,6 +395,25 @@
         man.querySelectorAll(".zn").forEach((x) => x.setAttribute("aria-pressed", x.dataset.z === z));
       }
 
+      let MC = 0, MANS = {};
+      const dlg = document.getElementById("dlg");
+      function abrirMan(k) {
+        const it = MANS[k];
+        if (!it) return;
+        const det = t(it.detalle), lug = det ? lugares(det) : null;
+        dlg.innerHTML = `<div class="sec-cab dlg-cab"><div class="sec-ic">${ic(it.icono)}</div><h2 id="dlg-t">${esc(t(it.texto))}</h2><button type="button" class="dlg-x" aria-label="${esc(u("cerrar"))}">×</button></div>` +
+          `<div class="dlg-cuerpo">${lug ? `<ul class="lugares">${lug.map(lugarHtml).join("")}</ul>` : det ? `<p>${esc(det)}</p>` : ""}${manualHtml(it.manual)}</div>`;
+        dlg.showModal();
+        document.body.style.overflow = "hidden";
+      }
+      dlg.addEventListener("close", () => { document.body.style.overflow = ""; });
+      dlg.addEventListener("click", (e) => {
+        if (e.target === dlg || e.target.closest(".dlg-x")) return dlg.close();
+        const z = e.target.closest("[data-z]");
+        if (z) elegirZona(z);
+      });
+      dlg.addEventListener("keydown", (e) => { const z = e.target.closest(".hs"); if (z && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); elegirZona(z); } });
+
       function filaHtml(s, it) {
         if (s.tipo === "campos") {
           const et = t(it.etiqueta), val = t(it.valor);
@@ -380,6 +424,7 @@
         const tx = t(it.texto), det = t(it.detalle);
         if (!tx) return "";
         if (!det && !it.manual) return `<div class="fila simple">${ic(it.icono)}<span>${esc(tx)}</span></div>`;
+        if (it.manual) { const k = "m" + MC++; MANS[k] = it; return `<button type="button" class="fila" data-man="${k}">${ic(it.icono)}<span>${esc(tx)}</span><svg viewBox="0 0 24 24" class="chev" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`; }
         const lug = det ? lugares(det) : null;
         const cuerpo = (lug ? `<ul class="lugares">${lug.map(lugarHtml).join("")}</ul>` : det ? `<p>${esc(det)}</p>` : "") + manualHtml(it.manual);
         return `<details class="fila"><summary>${ic(it.icono)}<span>${esc(tx)}</span>${lug ? `<em class="cuenta">${lug.length}</em>` : ""}` +
@@ -387,6 +432,8 @@
       }
 
       function render() {
+        if (dlg.open) dlg.close();
+        MC = 0; MANS = {};
         document.documentElement.lang = lang;
         const titulo = t(G.cabecera.titulo) || u("titulo");
         document.title = titulo + " | Villa Aliris";
@@ -548,9 +595,8 @@
         aviso(t(G.ui.copiado) || u("copiado"));
       });
 
-      $("#main").addEventListener("click", (e) => { const z = e.target.closest("[data-z]"); if (z) elegirZona(z); });
-      $("#main").addEventListener("keydown", (e) => { const z = e.target.closest(".hs"); if (z && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); elegirZona(z); } });
-
+      $("#main").addEventListener("click", (e) => { const b = e.target.closest("[data-man]"); if (b) abrirMan(b.dataset.man); });
+      
       cargar();
     </script>
   </body>
