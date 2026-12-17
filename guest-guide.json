@@ -528,9 +528,9 @@
             "pt": "Ventiladores de teto e luminárias"
           },
           "detalle": {
-            "es": "Use el control negro de abanicos y lámparas. Apúntelo al receptor negro de la pared. Por favor apague abanicos y luces al salir de la habitación.",
-            "en": "Use the black fan and lamp remote. Point it at the black receiver on the wall. Please turn fans and lights off when you leave the room.",
-            "pt": "Use o controle preto dos ventiladores e luminárias. Aponte para o receptor preto na parede. Por favor, desligue ventiladores e luzes ao sair do cômodo."
+            "es": "Primero presione el apagador de la pared hasta escuchar un sonido. Luego use el control negro de abanicos y lámparas. Por favor apague abanicos y luces al salir de la habitación.",
+            "en": "First press the wall switch until you hear a sound. Then use the black fan and lamp remote. Please turn fans and lights off when you leave the room.",
+            "pt": "Primeiro pressione o interruptor da parede até ouvir um som. Depois use o controle preto dos ventiladores e luminárias. Por favor, desligue ventiladores e luzes ao sair do cômodo."
           },
           "manual": {
             "tipo": "foto",
