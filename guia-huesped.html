@@ -75,7 +75,7 @@
       }
 
       .fila { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-top: 1px solid #f1f5f9; }
-      .et { font-size: 0.72rem; font-weight: 600; color: var(--suave); }
+      .et { font-size: 0.72rem; font-weight: 600; color: #475569; }
       .val { font-size: 1rem; font-weight: 700; color: var(--pizarra); overflow-wrap: anywhere; }
       .copiar { flex-shrink: 0; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--esmeralda); background: #fff; color: var(--esm-osc); font-size: 0.75rem; font-weight: 700; }
       .copiar.ok { background: var(--esm-claro); }
@@ -109,8 +109,9 @@
       .acc small { display: block; font-size: 0.95rem; }
 
       .nota { text-align: center; font-size: 0.72rem; color: var(--suave); padding: 4px 0 8px; }
-      .pie { text-align: center; padding: 1.5rem var(--lado) 1.75rem; color: var(--suave); font-size: 0.78rem; border-top: 1px solid var(--borde); }
-      .pie p + p { font-size: 0.72rem; margin-top: 0.4rem; }
+      .pie { text-align: center; margin: 8px var(--lado) 0; padding: 1.25rem 0 1.5rem; color: var(--suave); font-size: 0.78rem; border-top: 1px solid var(--borde); }
+      .pie p + p { font-size: 0.72rem; margin-top: 0.3rem; }
+      .pie p + p:empty { display: none; }
       .estado { text-align: center; padding: 48px 16px; color: var(--suave); font-weight: 600; }
       .estado button { margin-top: 14px; padding: 10px 20px; border-radius: 12px; background: var(--pizarra); color: #fff; font-weight: 700; }
       .col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
@@ -129,8 +130,27 @@
         .acciones { justify-content: center; background: transparent; border-top: 0; pointer-events: none; padding-top: 6px; }
         .acc { flex: 0 1 320px; pointer-events: auto; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28); }
       }
-      @media (min-width: 1400px) {
+      @media (min-width: 1200px) {
         :root { --cols: 3; --lado: max(32px, calc((100% - 1280px) / 2)); }
+      }
+      @media (min-width: 1600px) {
+        html { font-size: 17px; }
+        :root { --lado: max(32px, calc((100% - 1440px) / 2)); }
+        main { gap: 24px; }
+        .col { gap: 24px; }
+      }
+      /* Escritorio: hero compacto y alineado al contenido; botones de contacto dentro de la barra superior (ya no tapan tarjetas) */
+      @media (min-width: 1024px) {
+        .hero { margin: 24px var(--lado) 0; padding: 2.25rem 3rem; min-height: 200px; border-radius: 24px; }
+        .hero h1 { font-size: 3rem; }
+        .acciones { position: static; margin-left: auto; padding: 0; background: transparent; border-top: 0; pointer-events: auto; gap: 10px; flex: 0 0 auto; }
+        .acc { flex: 0 0 auto; padding: 8px 18px; border-radius: 999px; box-shadow: none; }
+        .acc span { display: flex; align-items: baseline; gap: 8px; }
+        .acc small { display: inline; font-size: 0.95rem; }
+        .acc .ic { width: 18px; height: 18px; }
+        .sec.clave { border-top: 3px solid var(--esmeralda); }
+        .sec.clave .sec-cab { background: linear-gradient(var(--esm-claro), #fff); }
+        .et { font-size: 0.78rem; }
       }
       .toast { position: fixed; left: 50%; bottom: calc(92px + var(--safe-b)); transform: translateX(-50%); background: var(--pizarra); color: #fff; padding: 8px 18px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 50; }
       .toast.ver { opacity: 1; }
@@ -173,7 +193,7 @@
       button.fila span { flex: 1; }
       button.fila .chev { transform: rotate(-90deg); }
       @media (hover: hover) and (pointer: fine) { button.fila:hover { background: #f8fafc; } }
-      dialog#dlg { border: 0; padding: 0; border-radius: 20px; width: min(780px, calc(100% - 32px)); max-height: min(90vh, 900px); max-height: min(90dvh, 900px); background: #fff; color: var(--texto); box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35); overflow: hidden; }
+      dialog#dlg { border: 0; padding: 0; margin: auto; border-radius: 20px; width: min(780px, calc(100% - 32px)); max-height: min(90vh, 900px); max-height: min(90dvh, 900px); background: #fff; color: var(--texto); box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35); overflow: hidden; }
       dialog#dlg[open] { display: flex; flex-direction: column; }
       dialog#dlg::backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(2px); }
       @media (prefers-reduced-motion: no-preference) { dialog#dlg[open] { animation: sube 0.25s ease; } }
@@ -190,6 +210,15 @@
       @media (max-width: 600px) {
         dialog#dlg { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 20px 20px 0 0; max-height: 92vh; max-height: 92dvh; }
         .dlg-cuerpo .man-rc:not(.man-foto) { flex-basis: 170px; max-width: 170px; }
+      }
+
+      /* Escritorio: los manuales con foto + control interactivo se muestran lado a lado para verse completos sin scroll */
+      @media (min-width: 900px) {
+        dialog#dlg:has(.man-fig + .man) { width: min(1160px, calc(100% - 48px)); }
+        dialog#dlg:has(.man-fig + .man) .dlg-cuerpo { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px 28px; align-items: start; }
+        dialog#dlg:has(.man-fig + .man) .dlg-cuerpo > p { grid-column: 1 / -1; }
+        dialog#dlg:has(.man-fig + .man) .man-fig { margin: 0; }
+        dialog#dlg:has(.man-fig + .man) .man { margin: 0; }
       }
     </style>
   </head>
@@ -215,7 +244,8 @@
     <script>
       // La guía se lee del archivo JSON publicado junto a esta página; si no existe, de la API del servidor
       const FUENTES = ["guest-guide.json", "/api/guia"];
-      const CLAVE_IDIOMA = "idioma_villa_elegido"; // misma clave que el sitio principal
+      const CLAVE_IDIOMA = "idioma_villa_elegido"; // elección manual (misma clave que el sitio principal)
+      const CLAVE_AUTO = "idioma_villa_auto"; // detección por país (sesión, misma clave que el sitio principal)
       const CLAVE_CACHE = "guia_villa_cache";
       const IDIOMAS = { es: "ES", en: "EN", pt: "PT" };
 
@@ -254,16 +284,60 @@
       const almacen = {
         leer(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
         guardar(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+        leerSesion(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+        guardarSesion(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} },
       };
 
       function idiomaInicial() {
         const g = almacen.leer(CLAVE_IDIOMA);
         if (IDIOMAS[g]) return g;
+        const a = almacen.leerSesion(CLAVE_AUTO);
+        if (IDIOMAS[a]) return a;
         for (const l of navigator.languages || [navigator.language || "es"]) {
           const b = String(l).slice(0, 2).toLowerCase();
           if (IDIOMAS[b]) return b;
         }
         return "es";
+      }
+
+      // Países → idioma (igual que el sitio principal). Cualquier país fuera de estas listas usa inglés.
+      const PAISES_PT = ["BR", "PT", "AO", "MZ", "CV", "GW", "ST", "TL"];
+      const PAISES_ES = ["ES", "MX", "GT", "SV", "HN", "NI", "CR", "PA", "CO", "VE", "EC", "PE", "BO", "CL", "AR", "UY", "PY", "DO", "CU", "PR", "GQ"];
+      const idiomaPorPais = (pais) => (PAISES_PT.includes(pais) ? "pt" : PAISES_ES.includes(pais) ? "es" : "en");
+
+      // Consulta el país por IP (sin pedir permiso de ubicación). Prueba varios proveedores y se rinde a los 2,5 s de cada uno.
+      async function obtenerPais() {
+        const proveedores = [
+          { url: "https://api.country.is/", leer: (d) => d.country },
+          { url: "https://ipwho.is/", leer: (d) => d.country_code },
+          { url: "https://ipapi.co/json/", leer: (d) => d.country_code },
+        ];
+        for (const p of proveedores) {
+          try {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 2500);
+            const r = await fetch(p.url, { signal: ctrl.signal });
+            clearTimeout(timer);
+            if (!r.ok) continue;
+            const pais = p.leer(await r.json());
+            if (typeof pais === "string" && /^[A-Za-z]{2}$/.test(pais)) return pais.toUpperCase();
+          } catch (e) { /* se prueba el siguiente proveedor */ }
+        }
+        return null;
+      }
+
+      // Prioridad: 1) idioma elegido a mano, 2) idioma por país (guardado en la sesión), 3) idioma del navegador mientras se detecta
+      async function detectarIdiomaPorUbicacion() {
+        if (almacen.leer(CLAVE_IDIOMA) || almacen.leerSesion(CLAVE_AUTO)) return;
+        const pais = await obtenerPais();
+        if (!pais) return; // se queda con el idioma del navegador
+        const detectado = idiomaPorPais(pais);
+        almacen.guardarSesion(CLAVE_AUTO, detectado);
+        // Si mientras tanto el visitante eligió un idioma, se respeta su elección
+        if (almacen.leer(CLAVE_IDIOMA) || detectado === lang) return;
+        lang = detectado;
+        if (G) render();
+        else { pintarPie(); $("#hero").innerHTML = `<h1>${esc(u("titulo"))}</h1>`; }
       }
 
       let lang = idiomaInicial();
@@ -283,7 +357,7 @@
       // Pie de página en el idioma activo (también se muestra mientras carga y si falla la carga)
       function pintarPie() {
         $("#pie-derechos").textContent = `© ${new Date().getFullYear()} Villa Aliris Liberia, Guanacaste — ${u("pieDerechos")}`;
-        $("#pie-loc").textContent = u("pieLoc");
+        $("#pie-loc").textContent = "";
       }
 
       function mostrarEstado(html) {
@@ -458,9 +532,10 @@
 
         const act = G.actualizado ? new Date(G.actualizado) : null;
         $("#main").innerHTML = secs.length
-          ? secs.map((x, n) => `<article class="sec" data-orden="${n}" id="${esc(x.id)}"><div class="sec-cab"><div class="sec-ic">${ic(x.s.icono)}</div><h2>${esc(x.titulo)}</h2></div>${x.filas}</article>`).join("") +
-            (act && !isNaN(act) ? `<p class="nota">${esc(u("actualizado"))} ${esc(act.toLocaleDateString(u("locale"), { day: "numeric", month: "long", year: "numeric" }))}</p>` : "")
+          ? secs.map((x, n) => `<article class="sec${['wifi', 'llave', 'telefono'].includes(x.s.icono) ? ' clave' : ''}" data-orden="${n}" id="${esc(x.id)}"><div class="sec-cab"><div class="sec-ic">${ic(x.s.icono)}</div><h2>${esc(x.titulo)}</h2></div>${x.filas}</article>`).join("")
           : `<div class="estado">${esc(u("vacio"))}</div>`;
+
+        if (secs.length && act && !isNaN(act)) $("#pie-loc").textContent = `${u("actualizado")} ${act.toLocaleDateString(u("locale"), { day: "numeric", month: "long", year: "numeric" })}`;
 
         distribuir();
 
@@ -482,26 +557,39 @@
       // En pantallas anchas reparte las tarjetas en 2 o 3 columnas equilibradas por contenido (conserva el orden de lectura);
       // en teléfono las deja en una sola lista en su orden original.
       const MQ_ANCHO = window.matchMedia("(min-width: 720px)");
-      const MQ_XL = window.matchMedia("(min-width: 1400px)");
+      const MQ_XL = window.matchMedia("(min-width: 1200px)");
+      const MQ_ESCRITORIO = window.matchMedia("(min-width: 1024px)");
+      // En escritorio los botones de contacto viven en la barra superior; en tablet y móvil, flotan abajo
+      function ubicarAcciones() {
+        const ac = $("#acciones"), bar = document.querySelector(".topbar");
+        if (!ac || !bar) return;
+        if (MQ_ESCRITORIO.matches) bar.insertBefore(ac, $("#idiomas"));
+        else document.querySelector(".app").append(ac);
+      }
       function distribuir() {
         const main = $("#main");
         if (!main) return;
+        ubicarAcciones();
         const secs = [...main.querySelectorAll(".sec")].sort((a, b) => a.dataset.orden - b.dataset.orden);
         const cierre = main.querySelector(".nota, .estado");
         main.querySelectorAll(".col").forEach((c) => c.remove());
         if (!MQ_ANCHO.matches || secs.length < 2) { secs.forEach((x) => main.insertBefore(x, cierre)); return; }
         const n = MQ_XL.matches ? 3 : 2;
         const cols = Array.from({ length: n }, () => Object.assign(document.createElement("div"), { className: "col" }));
-        const peso = new Array(n).fill(0);
+        cols.forEach((c) => main.insertBefore(c, cierre));
+        // Cada tarjeta va a la columna más baja según su altura real (conserva el orden de lectura)
         secs.forEach((x) => {
-          const i = peso.indexOf(Math.min(...peso));
+          const i = cols.reduce((m, c, k) => (c.offsetHeight < cols[m].offsetHeight ? k : m), 0);
           cols[i].append(x);
-          peso[i] += 1.5 + x.querySelectorAll(".fila, summary").length;
         });
-        cols.filter((c) => c.children.length).forEach((c) => main.insertBefore(c, cierre));
+        // Quita columnas vacías
+        cols.filter((c) => !c.children.length).forEach((c) => c.remove());
       }
       MQ_ANCHO.addEventListener("change", distribuir);
       MQ_XL.addEventListener("change", distribuir);
+      MQ_ESCRITORIO.addEventListener("change", distribuir);
+      // Al cargar las tipografías cambian las alturas: se reequilibra una vez
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (G) distribuir(); });
 
       // Marca en la barra de chips la sección que se está leyendo
       // (siempre un solo chip; en pantallas anchas, entre las tarjetas de una misma fila gana la tocada, o la primera)
@@ -603,6 +691,7 @@
       $("#main").addEventListener("click", (e) => { const b = e.target.closest("[data-man]"); if (b) abrirMan(b.dataset.man); });
       
       cargar();
+      detectarIdiomaPorUbicacion();
     </script>
   </body>
 </html>
