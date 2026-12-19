@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Cormorant+Garamond:wght@600;700&family=Dancing+Script:wght@700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
     <style>
-      :root { --pizarra:#0f172a; --texto:#1e293b; --suave:#64748b; --borde:#e2e8f0; --fondo:#f8fafc; --esmeralda:#10b981; --esm-osc:#047857; --esm-claro:#ecfdf5; --marron:#8a6a4d; --marron-osc:#4a3a2c; --wa:#0e7a3d; --barra:60px; --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px); --lado: max(20px, calc((100% - 960px) / 2)); --cols: 2; }
+      :root { --pizarra:#0f172a; --texto:#1e293b; --suave:#64748b; --borde:#e2e8f0; --fondo:#f8fafc; --esmeralda:#10b981; --esm-osc:#047857; --esm-claro:#ecfdf5; --marron:#8a6a4d; --oliva:#a9b07a; --oliva-claro:#f6f7ee; --marron-osc:#4a3a2c; --wa:#0e7a3d; --barra:60px; --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px); --lado: max(20px, calc((100% - 960px) / 2)); --cols: 2; }
       * { box-sizing: border-box; margin: 0; padding: 0; }
       @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
       body { background: var(--fondo); color: var(--texto); font-family: "Montserrat", system-ui, sans-serif; line-height: 1.5; -webkit-text-size-adjust: 100%; }
@@ -148,7 +148,11 @@
         .acc span { display: flex; align-items: baseline; gap: 8px; }
         .acc small { display: inline; font-size: 0.95rem; }
         .acc .ic { width: 18px; height: 18px; }
-        .sec.clave { border-top: 3px solid var(--esmeralda); }
+        /* Todas las tarjetas llevan acento superior: oliva suave en general, esmeralda en las esenciales */
+        .sec { border-top-width: 3px; }
+        .sec:not(.clave), .sec:not(.clave):hover { border-top-color: var(--oliva); }
+        .sec:not(.clave) .sec-cab { background: linear-gradient(var(--oliva-claro), #fff); }
+        .sec.clave, .sec.clave:hover { border-top-color: var(--esmeralda); }
         .sec.clave .sec-cab { background: linear-gradient(var(--esm-claro), #fff); }
         .et { font-size: 0.78rem; }
       }
