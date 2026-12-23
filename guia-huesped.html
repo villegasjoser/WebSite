@@ -69,6 +69,10 @@
         .sec-ic { transition: background-color 0.25s ease, transform 0.25s ease; }
         .sec:hover .sec-ic { background: #d1fae5; transform: scale(1.08); }
       }
+      /* Pantallas táctiles: mismo realce en la tarjeta que está al centro (clase puesta por script) */
+      .sec { transition: box-shadow 0.25s ease, border-color 0.25s ease; }
+      .sec.enfoque { border-color: rgba(16, 185, 129, 0.45); box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1), 0 4px 10px rgba(16, 185, 129, 0.08); }
+      .sec.enfoque .sec-ic { background: #d1fae5; }
       @media (prefers-reduced-motion: reduce) {
         .sec, .sec-ic { transition: none; }
         .sec:hover, .sec:hover .sec-ic { transform: none; }
@@ -697,5 +701,24 @@
       cargar();
       detectarIdiomaPorUbicacion();
     </script>
-  </body>
+  <script>
+  (function () {
+    if (matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    let pendiente = false;
+    function enfocar() {
+      pendiente = false;
+      const tarjetas = [...document.querySelectorAll(".sec")].filter((t) => t.offsetParent);
+      const linea = innerHeight * 0.45;
+      const alFinal = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+      let elegida = alFinal ? tarjetas[tarjetas.length - 1] : tarjetas.find((t) => t.getBoundingClientRect().bottom > linea);
+      tarjetas.forEach((t) => t.classList.toggle("enfoque", t === elegida));
+    }
+    function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(enfocar); } }
+    addEventListener("scroll", pedir, { passive: true });
+    addEventListener("resize", pedir);
+    new MutationObserver(pedir).observe(document.body, { childList: true, subtree: true });
+    pedir();
+  })();
+</script>
+</body>
 </html>
