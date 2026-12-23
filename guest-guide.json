@@ -729,6 +729,37 @@
               "pt": "Seque e limpe os controles e toque com a ponta macia do dedo. Verifique se não estão bloqueados. Se o visor piscar, a panela não é própria para indução ou não está centralizada."
             }
           }
+        },
+        {
+          "icono": "wifi",
+          "texto": {
+            "es": "Internet",
+            "en": "Internet",
+            "pt": "Internet"
+          },
+          "detalle": {
+            "es": "El módem está en el cuarto eléctrico (puerta señalada en la foto). Desconéctelo, espere 30 segundos y vuelva a conectarlo. La conexión puede tardar unos minutos en regresar. No manipule otros equipos ni el tablero eléctrico.",
+            "en": "The modem is in the electrical room (the door marked in the photo). Unplug it, wait 30 seconds and plug it back in. The connection may take a few minutes to return. Do not touch other equipment or the electrical panel.",
+            "pt": "O modem fica no quarto elétrico (porta indicada na foto). Desconecte-o, espere 30 segundos e conecte-o novamente. A conexão pode levar alguns minutos para voltar. Não mexa em outros equipamentos nem no quadro elétrico."
+          },
+          "manual": {
+            "tipo": "pasos",
+            "pasos": [
+              {
+                "imagen": "Images/Controles/cuarto_electrico.jpeg",
+                "texto": {
+                  "es": "Ingrese al cuarto eléctrico, desconecte el cable del modem del toma por 20 segundos. Vuelva a conectar.",
+                  "en": "Go into the electrical room and unplug the modem's cable from the outlet for 20 seconds. Then plug it back in.",
+                  "pt": "Entre no quarto elétrico e desconecte o cabo do modem da tomada por 20 segundos. Depois, conecte-o novamente."
+                }
+              }
+            ],
+            "consejos": {
+              "es": "Desconecte los cables del modem, espero 20 segundos, vuelva a conectar. Espere a que las luces del modem estén encendidas.",
+              "en": "Unplug the modem's cables, wait 20 seconds and plug them back in. Wait until the modem's lights are on.",
+              "pt": "Desconecte os cabos do modem, espere 20 segundos e conecte-os novamente. Aguarde até que as luzes do modem estejam acesas."
+            }
+          }
         }
       ]
     },
@@ -876,5 +907,5 @@
       "pt": "Copiado"
     }
   },
-  "actualizado": "2026-11-29T14:23:36.000Z"
+  "actualizado": "2026-12-23T04:12:22.700Z"
 }
